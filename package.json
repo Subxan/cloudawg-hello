@@ -3,7 +3,14 @@
   "version": "1.0.0",
   "description": "A tiny web app for trying ClouDAWG",
   "main": "server.js",
-  "scripts": { "start": "node server.js" },
-  "engines": { "node": ">=20" },
-  "license": "MIT"
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "lodash": "4.17.11"
+  }
 }

@@ -1,11 +1,14 @@
-// A tiny web app for trying ClouDAWG: no packages, one file.
+// A tiny web app for trying ClouDAWG.
+// THIS BRANCH ("blocked") IS DELIBERATELY UNSAFE: it pins lodash 4.17.11, which has a known critical
+// vulnerability (CVE-2019-10744), so ClouDAWG's review blocks the deploy. Use the main branch for a real app.
 // It listens on $PORT, logs to standard output, and keeps a visit count in /data.
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const _ = require("lodash");
 
 const port = Number(process.env.PORT) || 8080;
-const greeting = process.env.GREETING || "Hello from ClouDAWG";
+const greeting = _.trim(process.env.GREETING || "Hello from ClouDAWG");
 const dataDir = fs.existsSync("/data") ? "/data" : path.join(__dirname, ".data");
 const countFile = path.join(dataDir, "visits.txt");
 
